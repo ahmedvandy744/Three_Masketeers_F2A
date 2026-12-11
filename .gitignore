@@ -1,0 +1,14 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+#ignore these
+.xlsx
+.csv
+regionA.XLSX
+regonB.xlsx
+regionP.xlsx
+southeast.xlsx
+region_z.xlsx
+POP.rds
