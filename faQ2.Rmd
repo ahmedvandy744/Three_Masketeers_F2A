@@ -21,28 +21,81 @@ When you click the **Knit** button a document will be generated that includes bo
 library(readr)
 region_z <- read_csv("region_z.csv")   # load team data
 
-summary(region_z)    
+summary(region_z)      #summarise data  
+colnames(region_z)     # view column names
 
 library(readxl)
 A <- read_excel("A.xlsx")           #load data A
 summary (A)
-
+colnames(A)
 
 library(readxl)
 B <- read_excel("B.xlsx")           #load data B
 summary (B)
+colnames(B)
 
 
 library(readxl)
 P <- read_excel("P.xlsx")           #load data P
 summary (P)
+colnames(P)                         # view column names
 
 
 library(readxl)
 South <- read_excel("SouthEast.xlsx")           #load data SouthEast
 summary (South)
+colnames(South)
 
 POP <- readRDS("C:/Users/Firoj Al-Mamun/OneDrive - University of Cambridge/ConRR/ConRR sessions/Three_Masketeers_F2A/POP.rds")                # load POP data
+
+summary(POP)
+colnames(POP)
+
+
+## rename the column names
+
+colnames(South)[which(colnames(South)=="Phusical")] <- "PH"
+colnames(South)[which(colnames(South)=="Mental")] <- "MH"
+
+colnames(South)
+
+colnames(region_z)[which(colnames(region_z)=="Mental")] <- "MH"
+colnames(region_z)[which(colnames(region_z)=="Physical")] <- "PH"
+colnames(region_z)
+
+new_dataA <- A [, c("PH", "MH", "Belief", "Age")]
+new_dataB <- B [, c("PH", "MH", "Belief", "Age")]
+new_dataP <- P [, c("PH", "MH", "Belief", "Age")]
+new_data_south <- South[, c("PH", "MH", "Belief", "Age")]
+Newdata_teamdata <- region_z [, c("PH", "MH", "Belief", "Age")]
+
+combinedata <- rbind(new_dataA, new_dataB, new_dataP, new_data_south, Newdata_teamdata)
+combinedata
+
+str(combinedata)
+
+table(combinedata$PH)
+table(combinedata$MH)
+table(combinedata$Belief)
+table(combinedata$Age)
+
+
+combinedata$physcialhealth <- NA
+combinedata$physcialhealth[combinedata$PH == "N"]=0
+combinedata$physcialhealth[combinedata$PH =="No"]=0
+combinedata$physcialhealth[combinedata$PH=="NO"]=0
+combinedata$physcialhealth[combinedata$PH=="Y"]=1
+combinedata$physcialhealth[combinedata$PH=="Yes"]=1
+combinedata$physcialhealth[combinedata$PH=="YES"]=1
+combinedata$physcialhealth[combinedata$PH=="Other"]=2
+
+combinedata$physcialhealth <-factor (combinedata$physcialhealth, 
+                                     levels = c(0, 1, 2), 
+                                     labels = c("No", "Yes", "Other"))
+
+combinedata$mentalhealth <- NA
+combinedata$m
+
 
 ```
 
